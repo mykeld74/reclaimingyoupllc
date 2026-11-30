@@ -1,0 +1,104 @@
+/*
+ * Reclaiming You, PLLC — design tokens
+ * Values transcribed from the official brand kit (Brand Kit, 9pp).
+ * Do not invent new brand colors; compose from these.
+ */
+
+:root {
+	/* ---- Palette (brand kit p.04) ---- */
+	--pine-ink: #1b2c31; /* TEXT — body text and small type */
+	--everteal: #24373f; /* PRIMARY (core) — deep forest teal */
+	--spruce: #3c5a60; /* SECONDARY — panels, rules, large type */
+	--tidepool: #3a6f71; /* SECONDARY ACCENT — buttons, links, UI */
+	--seafoam: #81b2b3; /* SECONDARY (core) — graphic fills, icons */
+	--sea-glass: #c9e0e0; /* LIGHT ACCENT — tags, soft panels, hairlines */
+	--adobe: #7a5e46; /* ACCENT (core) — caramel ochre, emphasis */
+	--sandstone: #c5a882; /* ACCENT TINT — highlights */
+	--driftwood: #d6cfc5; /* NEUTRAL — cards, borders, secondary surfaces */
+	--oatmeal: #f4efe8; /* BACKGROUND — default page / paper */
+
+	/* ---- Semantic roles ----
+	 * Every text/background pairing below is one the brand kit verified (p.05).
+	 * Ratios noted so they aren't silently broken later.
+	 */
+	--bg: var(--oatmeal);
+	--bg-raised: #fbf9f6; /* lifted card on oatmeal */
+	--bg-sunken: #ece5dc; /* recessed band on oatmeal */
+	--bg-inverse: var(--everteal);
+	--bg-inverse-deep: var(--pine-ink);
+	--bg-soft: var(--sea-glass);
+
+	--text: var(--pine-ink); /* on --bg: 13.7:1 AAA */
+	--text-muted: #4e6168; /* on --bg: ~7.2:1 AAA */
+	--text-on-inverse: var(--oatmeal); /* on --everteal: 10.8:1 AAA */
+	--text-on-inverse-muted: var(--sea-glass); /* on --everteal: 9.0:1 AAA */
+
+	--accent: var(--tidepool);
+	--accent-ink: #2f5a5c; /* darkened tidepool for link text on oatmeal: 5.6:1 AA */
+	--accent-warm: var(--adobe); /* on --bg: 5.3:1 AA */
+
+	--border: #ded6cb;
+	--border-strong: var(--driftwood);
+	--border-inverse: #3a4e57;
+
+	/* ---- Type (brand kit p.06) ---- */
+	--font-display: 'Alice', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+	--font-body:
+		'Work Sans Variable', 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	/* 17px base per the brand kit, fluid up to 18px */
+	--fs-base: clamp(1.0625rem, 1.02rem + 0.22vw, 1.125rem);
+	--fs-sm: 0.9375rem;
+	--fs-xs: 0.8125rem;
+	/* H1 4rem / H2 2.8 / H3 2.2 / H4 1.6, scaled down on small screens */
+	--fs-h1: clamp(2.5rem, 1.75rem + 3.4vw, 4rem);
+	--fs-h2: clamp(1.875rem, 1.42rem + 2.05vw, 2.8rem);
+	--fs-h3: clamp(1.5rem, 1.28rem + 1vw, 2.2rem);
+	--fs-h4: clamp(1.25rem, 1.15rem + 0.45vw, 1.6rem);
+	--fs-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+
+	--lh-display: 1.2; /* brand kit: headline line-height 1.2 */
+	--lh-body: 1.5; /* brand kit: body line-height 1.5 */
+	--tracking-display: -0.02em; /* brand kit: headline tracking -0.02em */
+	--tracking-label: 0.12em; /* brand kit: labels are tracked */
+
+	/* ---- Space, radius, shadow ---- */
+	--space-3xs: 0.25rem;
+	--space-2xs: 0.5rem;
+	--space-xs: 0.75rem;
+	--space-s: 1rem;
+	--space-m: 1.5rem;
+	--space-l: 2rem;
+	--space-xl: 3rem;
+	--space-2xl: 4.5rem;
+	--space-3xl: 6.5rem;
+
+	--section-y: clamp(3.5rem, 2.4rem + 5vw, 7rem);
+
+	/*
+	 * Two widths, by job:
+	 *   --container        everything: sections, grids, hero rows, body copy.
+	 *                      One content edge down the whole page, so text ends
+	 *                      flush with the hero image above it rather than
+	 *                      stopping short of it.
+	 *   --container-narrow long-form reading — blog posts and legal copy
+	 *
+	 * --measure caps individual text elements where a short line is wanted, such
+	 * as a hero lead. Don't reach for it on body copy inside a container: two
+	 * caps at once pull a block narrower than its neighbours, which reads as a
+	 * misalignment rather than a choice.
+	 */
+	--measure: 74ch;
+	--container: 72rem;
+	--container-narrow: 48rem;
+
+	--radius-s: 4px;
+	--radius-m: 8px;
+	--radius-l: 16px;
+	--radius-pill: 999px;
+
+	--shadow-s: 0 1px 2px rgb(27 44 49 / 0.06), 0 2px 8px rgb(27 44 49 / 0.05);
+	--shadow-m: 0 2px 6px rgb(27 44 49 / 0.06), 0 12px 28px rgb(27 44 49 / 0.08);
+
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
