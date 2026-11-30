@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import { site, mailto } from '#lib/site.ts';
+
+	const [emailUser, emailDomain] = site.contact.email.split('@');
 </script>
 
 <Seo
@@ -40,7 +42,15 @@
 			</li>
 			<li class="card">
 				<h2>Email</h2>
-				<p><a class="big break" href={mailto}>{site.contact.email}</a></p>
+				<p><a class="big" href={mailto}>Email Janel</a></p>
+				<!--
+					The address sits under the action rather than being the action.
+					At display size it is 27 characters in a third-width card, so it
+					could only ever wrap — and the browser breaks it mid-domain
+					("reclaimingyoup / llc.com"), which reads as a bug. The <wbr />
+					puts any break at the @, the one place it looks deliberate.
+				-->
+				<p class="address">{emailUser}@<wbr />{emailDomain}</p>
 				<p class="note">
 					Please don't send clinical details or anything sensitive by email — it isn't a secure
 					channel.
@@ -193,8 +203,11 @@
 		text-decoration: underline;
 	}
 
-	.break {
-		word-break: break-word;
+	.address {
+		font-size: var(--fs-sm);
+		color: var(--text-muted);
+		overflow-wrap: anywhere;
+		margin-bottom: var(--space-xs);
 	}
 
 	.note {

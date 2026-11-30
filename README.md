@@ -213,6 +213,21 @@ view.
 
 Blog posts also get `.read-progress`, a 2px bar driven by `scroll(root block)`.
 
+Navigation between pages cross-fades through the View Transitions API, started
+by `onNavigate` in the root layout. It is opacity only — no movement — and the
+new page starts at the top.
+
+Note that `scroll-behavior: smooth` is deliberately **not** set on `html`.
+SvelteKit resets the scroll position on navigation, and a global smooth
+behaviour turns that reset into an animation: leaving a page scrolled a long
+way down and clicking a nav link meant watching it scroll back to the top for
+about a second, well after the page itself had changed. In-page anchor links
+jump instead of gliding, which is the trade. The site header carries
+`view-transition-name: site-header` so the browser treats it as the same
+element across the navigation — without that it belongs to the root snapshot
+and crossfades with itself, which flickers a bar that never changed. Browsers
+without the API navigate normally.
+
 Hero portraits drift inside `.parallax-frame`. Two things there are load-bearing:
 
 - The frame uses `overflow: clip`, **not** `hidden`. `hidden` would make the

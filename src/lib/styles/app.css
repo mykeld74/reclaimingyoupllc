@@ -10,13 +10,18 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
-	scroll-behavior: smooth;
+	/*
+	 * Deliberately not `scroll-behavior: smooth`.
+	 *
+	 * SvelteKit resets the scroll position on navigation, and a global smooth
+	 * behaviour turns that reset into an animation — leaving a page scrolled
+	 * 1400px down and clicking a nav link meant watching it scroll all the way
+	 * back up, for about a second, well after the page had already changed.
+	 * Navigation should simply start at the top.
+	 */
 }
 
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
 	*,
 	*::before,
 	*::after {
@@ -526,6 +531,60 @@ hr {
 			scale: 0 1;
 			animation: progress-grow linear both;
 			animation-timeline: scroll(root block);
+		}
+	}
+}
+
+/* ---------- Page transitions ----------
+ *
+ * Styling for the View Transitions API, driven by `onNavigate` in the root
+ * layout. Wrapped in both guards for the same reasons as the scroll
+ * animations: a browser without the API never runs this, and a visitor who
+ * prefers less motion gets an instant swap rather than a crossfade.
+ *
+ * Deliberately short and small. Page transitions on a therapy site should
+ * take the edge off a navigation, not announce themselves.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (view-transition-name: none) {
+		@keyframes page-out {
+			to {
+				opacity: 0;
+			}
+		}
+
+		@keyframes page-in {
+			from {
+				opacity: 0;
+			}
+		}
+
+		::view-transition-old(root) {
+			animation: page-out 140ms var(--ease) both;
+		}
+
+		::view-transition-new(root) {
+			animation: page-in 260ms var(--ease) both;
+		}
+
+		/*
+		 * The header is named so the browser treats it as the same element
+		 * across the navigation. Without this it belongs to the root snapshot
+		 * and crossfades with itself — a visible flicker on a bar that never
+		 * actually changed.
+		 */
+		.header {
+			view-transition-name: site-header;
+		}
+
+		/*
+		 * A named element must be unique in the document, and the capture
+		 * suppresses the sticky positioning for the duration of the
+		 * transition, so nothing here may scroll out from under it.
+		 */
+		::view-transition-group(site-header) {
+			animation-duration: 160ms;
 		}
 	}
 }
