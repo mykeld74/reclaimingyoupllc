@@ -11,8 +11,8 @@
 </script>
 
 <Seo
-	title="Blog"
-	description="Writing from Janel Beidel, LCSW on high-functioning anxiety, trauma, EMDR, and what it takes to stop performing."
+	title="Blog | Anxiety, Trauma &amp; EMDR | Janel Beidel, LCSW"
+	description="Writing from Janel Beidel, LCSW on high-functioning anxiety, trauma, EMDR and nervous system regulation — and what it takes to stop performing."
 />
 
 <header class="hero">

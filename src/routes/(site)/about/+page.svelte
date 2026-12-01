@@ -8,8 +8,8 @@
 </script>
 
 <Seo
-	title="About Janel Beidel, LCSW"
-	description="Janel Beidel is a Licensed Clinical Social Worker and EMDRIA Certified EMDR Therapist in Wheat Ridge, CO, working with adults who carry high-functioning anxiety and trauma."
+	title="About Janel Beidel, LCSW | Wheat Ridge EMDR Therapist"
+	description="Janel Beidel, LCSW is an EMDRIA Certified EMDR therapist in Wheat Ridge, CO, working with adults who carry high-functioning anxiety and trauma."
 	image="/og-default.png"
 />
 

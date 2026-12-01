@@ -18,6 +18,8 @@ export type ServicePage = {
 	/** Browser/search title. */
 	metaTitle: string;
 	metaDescription: string;
+	/** The therapy this page is about, for structured data. */
+	therapyType: string;
 	/** The one line that should make the right person feel recognised. */
 	tagline: string;
 	intro: string[];
@@ -39,7 +41,8 @@ export const services: ServicePage[] = [
 		slug: 'anxiety-therapy-wheat-ridge-co',
 		navLabel: 'Anxiety Therapy',
 		h1: 'Therapy for Anxiety in Wheat Ridge, CO',
-		metaTitle: 'Anxiety Therapy in Wheat Ridge, CO',
+		metaTitle: 'Anxiety Therapy in Wheat Ridge, CO | High-Functioning',
+		therapyType: 'Anxiety Therapy',
 		metaDescription:
 			'Therapy for high-functioning anxiety, overthinking and perfectionism in Wheat Ridge, CO and online across Colorado. Free 15-minute consult.',
 		tagline: "You're achieving everything on paper, but inside, your mind never shuts off.",
@@ -138,6 +141,7 @@ export const services: ServicePage[] = [
 		navLabel: 'Trauma & EMDR Therapy',
 		h1: 'Trauma & EMDR Therapy in Wheat Ridge, CO',
 		metaTitle: 'Trauma & EMDR Therapy in Wheat Ridge, CO',
+		therapyType: 'Eye Movement Desensitization and Reprocessing (EMDR)',
 		metaDescription:
 			'EMDR, somatic and IFS-informed trauma therapy for adults in Wheat Ridge, CO and online across Colorado. For complex trauma, chronic stress and relational wounds.',
 		tagline:
@@ -238,7 +242,8 @@ export const services: ServicePage[] = [
 		slug: 'ptsd-therapy-wheat-ridge-co',
 		navLabel: 'PTSD Therapy',
 		h1: 'Trauma & PTSD Therapy in Wheat Ridge, CO',
-		metaTitle: 'PTSD Therapy in Wheat Ridge, CO',
+		metaTitle: 'PTSD Therapy in Wheat Ridge, CO | EMDR for Trauma',
+		therapyType: 'Post-Traumatic Stress Disorder (PTSD) Treatment',
 		metaDescription:
 			'EMDR-based PTSD therapy for adults after a traumatic event, in Wheat Ridge, CO and online across Colorado. Trauma recovery that moves at your pace.',
 		tagline:

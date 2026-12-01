@@ -51,6 +51,29 @@ export const site = {
 	hours: 'Mornings, afternoons, some evenings, and Saturday mornings.',
 
 	/**
+	 * Structured opening hours, for local search results.
+	 *
+	 * Taken from the business hours in Janel's own email signature —
+	 * "Wednesdays and Thursdays 9-6, Fridays 9-4, and Saturdays 9-1" — which
+	 * is the only precise statement of them anywhere. It squares with the
+	 * prose above, but this is the version Google will show people, so it
+	 * needs confirming before launch. Set to `[]` to publish no hours at all,
+	 * which is better than publishing wrong ones.
+	 */
+	openingHours: [
+		{ days: ['Wednesday', 'Thursday'], opens: '09:00', closes: '18:00' },
+		{ days: ['Friday'], opens: '09:00', closes: '16:00' },
+		{ days: ['Saturday'], opens: '09:00', closes: '13:00' }
+	],
+
+	/**
+	 * Other places this practice is listed, for entity disambiguation. Only
+	 * profiles of Janel or the practice belong here — not articles about her,
+	 * and nothing unverified.
+	 */
+	profiles: ['https://care.headway.co/providers/janel-beidel-2'],
+
+	/**
 	 * Insurance. The old site disagreed with itself: the homepage FAQ listed six
 	 * payers and the About page listed four. Using the fuller homepage list —
 	 * flag for Janel to confirm before launch.

@@ -38,7 +38,7 @@
 </script>
 
 <Seo
-	title="Publications"
+	title="Publications &amp; Podcast Appearances | Janel Beidel"
 	description="Podcast appearances, articles and features from Janel Beidel, LCSW on high-functioning anxiety, depression and the nervous system."
 />
 

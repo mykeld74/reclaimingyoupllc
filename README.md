@@ -281,6 +281,34 @@ result, so a database outage costs you the blog index, not the homepage.
 
 ---
 
+## SEO
+
+What's in place, so it doesn't get undone by accident:
+
+- **Nine pages are prerendered** at build time (`+page.ts` with
+  `prerender = true`) and served from the CDN. Anything that reads the
+  database — the home page and the blog — stays dynamic, because a published
+  post has to appear without a rebuild. Time to first byte is a ranking
+  signal, and a serverless cold start is the worst thing for it.
+- **Titles are capped at 60 characters** in `Seo.svelte`. The practice name is
+  appended only when the title doesn't already carry it _and_ there's room;
+  a truncated keyword helps nobody.
+- **Structured data** is a connected graph, not loose fragments: `WebSite`,
+  `MedicalBusiness`/`ProfessionalService` and `Person` site-wide, plus
+  `MedicalWebPage` + `BreadcrumbList` per service page, `FAQPage` on the home
+  page and `BlogPosting` on posts. Nodes reference each other by `@id`.
+- **Local search** gets `openingHoursSpecification`, `geo`, `areaServed` and
+  `healthPlanNetworkId` — the fields that drive "open now" and "accepts
+  <insurer>" results.
+- **Service URLs keep their original keyword slugs** from the Squarespace
+  site, and old URLs 308-redirect. Don't rename them.
+- **The three service pages cross-link**, so they're read as a group and
+  people who land on the wrong one can move sideways.
+
+Worth doing later, but needing Janel's input rather than code: FAQ sections on
+each service page (rich results, but the questions and answers are clinical
+copy she should write), and more directory profiles to add to `site.profiles`.
+
 ## Deploying
 
 Netlify, via `@sveltejs/adapter-netlify`. Set `DATABASE_URL`, `ORIGIN` and
@@ -321,6 +349,16 @@ Either way, `.env` is gitignored, so the production URL is not committed.
 
 ### Before launch
 
+- [ ] **Confirm the opening hours.** `site.openingHours` is taken from the
+      business hours in Janel's email signature (Wed/Thu 9-6, Fri 9-4, Sat
+      9-1), which is the only precise statement of them anywhere. These are
+      what Google will show people, so they need checking. Set the array to
+      `[]` to publish none rather than publish wrong ones.
+- [ ] **Add any directory profiles** to `site.profiles` — Psychology Today,
+      Google Business Profile, LinkedIn. Only the Headway profile is listed,
+      and these are what tie the various mentions of Janel to one entity.
+- [ ] **Claim the Google Business Profile** if it isn't already. For a local
+      practice it outweighs everything on this list.
 - [ ] **Confirm the insurance list.** The old site disagreed with itself: the
       homepage FAQ listed six payers, the About page four. `site.ts` currently
       uses the longer list, flagged in a comment.

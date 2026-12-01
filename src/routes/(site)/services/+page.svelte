@@ -33,8 +33,8 @@
 </script>
 
 <Seo
-	title="Services"
-	description="Anxiety therapy, trauma and EMDR therapy, and PTSD therapy for adults in Wheat Ridge, CO and online throughout Colorado."
+	title="Anxiety, Trauma &amp; EMDR Therapy in Wheat Ridge, CO"
+	description="Anxiety, trauma, EMDR and PTSD therapy for adults in Wheat Ridge, CO and online across Colorado. EMDR, somatic and parts work, tailored to you."
 />
 
 <header class="hero">

@@ -1,12 +1,15 @@
 <script lang="ts">
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
-	import { practiceSchema, personSchema } from '#lib/schema.ts';
+	import { practiceSchema, personSchema, websiteSchema } from '#lib/schema.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
-	const graph = JSON.stringify([practiceSchema, personSchema]).replace(/</g, '\\u003c');
+	const graph = JSON.stringify([websiteSchema, practiceSchema, personSchema]).replace(
+		/</g,
+		'\\u003c'
+	);
 </script>
 
 <svelte:head>

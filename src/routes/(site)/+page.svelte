@@ -33,7 +33,7 @@
 </script>
 
 <Seo
-	title="Janel Beidel, LCSW | EMDR & Anxiety Therapist in Wheat Ridge, CO"
+	title="EMDR &amp; Anxiety Therapist in Wheat Ridge, CO | Janel Beidel"
 	description="Profound therapy for adults with anxiety and trauma. EMDR, somatic and parts work in Wheat Ridge, Colorado — and online statewide."
 	schema={faqSchema(faqs)}
 />

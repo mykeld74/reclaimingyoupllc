@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Contact"
-	description="Get in touch with Janel Beidel, LCSW at Reclaiming You PLLC in Wheat Ridge, CO. Book a free 15-minute consult, call, or email."
+	title="Contact Janel Beidel, LCSW | Wheat Ridge, CO"
+	description="Book a free 15-minute consult with Janel Beidel, LCSW in Wheat Ridge, CO, or call (720) 915-8474. In person and telehealth across Colorado."
 />
 
 <header class="hero">
